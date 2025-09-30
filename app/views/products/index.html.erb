@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<div class="container mt-4">
+  <h1 class="mb-4">Products</h1>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <% @products.each do |product| %>
+      <div class="col">
+        <%= render product %>
+      </div>
+    <% end %>
+  </div>
+  <div class="mt-4">
+    <%= link_to 'New product', new_product_path, class: 'btn btn-primary' %>
+    <%= link_to 'View Cart', cart_show_path, class: 'btn btn-success ms-2' %>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="card h-100">
+  <% if product.image_url.present? %>
+    <img src="<%= product.image_url %>" class="card-img-top" alt="<%= product.name %>" style="max-height:200px;object-fit:cover;">
+  <% end %>
+  <div class="card-body">
+    <h5 class="card-title"><%= product.name %></h5>
+    <p class="card-text"><%= product.description %></p>
+    <p class="card-text fw-bold">৳<%= product.price %></p>
+    <%= form_with url: cart_add_item_path, method: :get, local: true do |f| %>
+      <%= hidden_field_tag :product_id, product.id %>
+      <div class="input-group mb-2">
+        <%= number_field_tag :quantity, 1, min: 1, class: 'form-control', style: 'max-width:80px;' %>
+        <button class="btn btn-success" type="submit">Add to Cart</button>
+      </div>
+    <% end %>
+    <%= link_to "Show", product, class: "btn btn-outline-primary btn-sm" %>
+  </div>
+</div>
